@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Depths — a maze by lantern light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Depths</h1>
+        <p id="level-label">Depth 1 · The Sunken Steps</p>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt>Time</dt><dd id="stat-time">0:00.0</dd></div>
+      <div><dt>Steps</dt><dd id="stat-steps">0</dd></div>
+      <div><dt>Fireflies</dt><dd id="stat-gems">0 / 0</dd></div>
+      <div><dt>Best</dt><dd id="stat-best">—</dd></div>
+    </dl>
+    <div class="hud-actions">
+      <button id="btn-hint" type="button" title="Show the way for a few seconds (+5s)">Hint</button>
+      <button id="btn-restart" type="button" title="Restart this depth (R)">Restart</button>
+      <button id="btn-sound" type="button" title="Toggle sound (M)">Sound on</button>
+    </div>
+  </header>
+
+  <section id="play-area">
+    <canvas id="game" width="960" height="640" aria-label="Maze play field"></canvas>
+    <aside id="side">
+      <h2>Chart of the deep</h2>
+      <canvas id="minimap" width="220" height="220" aria-label="Explored map"></canvas>
+      <p class="map-note">The chart fills in as your lantern passes. The cyan ring is the way out.</p>
+      <ul class="legend">
+        <li><span class="dot dot-you"></span>You, with the lantern</li>
+        <li><span class="dot dot-exit"></span>Exit portal</li>
+        <li><span class="dot dot-gem"></span>Firefly (bonus)</li>
+        <li><span class="dot dot-shade"></span>Shade — it costs you time</li>
+      </ul>
+      <div class="controls">
+        <h2>Controls</h2>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys to walk</p>
+        <p>Click a corridor and you will pathfind to it</p>
+        <p><kbd>H</kbd> hint · <kbd>R</kbd> restart · <kbd>P</kbd> pause</p>
+      </div>
+    </aside>
+
+    <div id="overlay" class="overlay">
+      <div class="overlay-card">
+        <p class="overlay-kicker" id="overlay-kicker">A maze by lantern light</p>
+        <h2 id="overlay-title">Lantern Depths</h2>
+        <p id="overlay-body">
+          Five depths of drowned stone lie below. Your lantern shows only a few
+          steps ahead, but the chart remembers everywhere you have been.
+          Gather fireflies, dodge the shades, and reach the cyan portal —
+          every run is timed and every step counted.
+        </p>
+        <div id="overlay-stats" class="overlay-stats" hidden></div>
+        <button id="overlay-button" type="button">Light the lantern</button>
+        <p class="overlay-foot">Keyboard and mouse · no downloads · runs offline</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="ticker"><span id="ticker-text">The stairs go down. The lantern is lit.</span></footer>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
